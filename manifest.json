@@ -1,0 +1,19 @@
+{
+  "manifest_version": 1,
+  "name": "Custom Icon Locations",
+  "version": "1.0.0",
+  "namespace": "Arki83.customiconlocations",
+  "package": "CustomIconLocations.dll",
+  "description": "Moves the Blish HUD corner icon bar anywhere on screen (X/Y sliders and numeric input) and lets you reorder the icons.",
+  "url": "https://github.com/YOUR-GITHUB-USERNAME/CustomIconLocations",
+  "contributors": [
+    {
+      "name": "Arki83",
+      "username": "rkey.7019",
+      "url": "https://github.com/Arki83"
+    }
+  ],
+  "dependencies": {
+    "bh.blishhud": "^1.3.0"
+  }
+}
