@@ -133,21 +133,14 @@ namespace CustomIconLocations {
         // ---------------------------------------------------------------- measurements
 
         public Point Resolution => GameService.Graphics.Resolution;
-
         public float Scale => GameService.Graphics.UIScaleMultiplier;
-
         public int ActiveIconCount => _icons.Count;
-
         public bool HasPinnedFirst => _pinned != null;
-
         public IReadOnlyList<string> OrderedLabels => _icons.Where(i => i != _pinned).Select(i => _labels[i]).ToList();
-
         public int BarWidthPx  => (int)Math.Ceiling(_icons.Sum(i => i.Width) * Scale);
         public int BarHeightPx => _icons.Count == 0 ? 0 : (int)Math.Ceiling(_icons.Max(i => i.Height) * Scale);
-
         public int MaxX => Math.Max(0, Resolution.X - BarWidthPx);
         public int MaxY => Math.Max(0, Resolution.Y - BarHeightPx);
-
         public int X => MathHelper.Clamp(_x.Value, 0, MaxX);
         public int Y => MathHelper.Clamp(_y.Value, 0, MaxY);
 
@@ -178,7 +171,7 @@ namespace CustomIconLocations {
         // ---------------------------------------------------------------- positioning
 
         // Runs every frame because Blish re-lays-out the bar whenever any icon is added/removed
-        // or changes priority; doing it each frame keeps us on top without hooking its internals.
+        // or changes priority.
         private void ApplyLayout() {
             float scale = Scale <= 0f ? 1f : Scale;
             int   cursor = (int)Math.Round(X / scale);
