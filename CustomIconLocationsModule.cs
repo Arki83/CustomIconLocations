@@ -32,7 +32,6 @@ namespace CustomIconLocations {
         private Point _lastResolution;
         private float _lastScale;
 
-        /// <summary>Raised when the icon set, icon order, resolution or UI scale changed.</summary>
         public event EventHandler LayoutChanged;
 
         [ImportingConstructor]
@@ -133,27 +132,15 @@ namespace CustomIconLocations {
 
         // ---------------------------------------------------------------- measurements
 
-        /// <summary>Game window size in pixels.</summary>
         public Point Resolution => GameService.Graphics.Resolution;
-
-        /// <summary>Blish's UI scale. Icon positions are in UI units; the sliders are in pixels.</summary>
         public float Scale => GameService.Graphics.UIScaleMultiplier;
-
         public int ActiveIconCount => _icons.Count;
-
-        /// <summary>True when Blish's own icon is pinned to slot 1 (it is not user-orderable).</summary>
         public bool HasPinnedFirst => _pinned != null;
-
-        /// <summary>Labels of the icons the user can order (everything except the pinned Blish icon).</summary>
         public IReadOnlyList<string> OrderedLabels => _icons.Where(i => i != _pinned).Select(i => _labels[i]).ToList();
-
         public int BarWidthPx  => (int)Math.Ceiling(_icons.Sum(i => i.Width) * Scale);
         public int BarHeightPx => _icons.Count == 0 ? 0 : (int)Math.Ceiling(_icons.Max(i => i.Height) * Scale);
-
         public int MaxX => Math.Max(0, Resolution.X - BarWidthPx);
         public int MaxY => Math.Max(0, Resolution.Y - BarHeightPx);
-
-        /// <summary>The stored value, limited to what currently fits on screen.</summary>
         public int X => MathHelper.Clamp(_x.Value, 0, MaxX);
         public int Y => MathHelper.Clamp(_y.Value, 0, MaxY);
 
@@ -162,7 +149,6 @@ namespace CustomIconLocations {
         public void SetX(int px) => _x.Value = MathHelper.Clamp(px, 0, MaxX);
         public void SetY(int px) => _y.Value = MathHelper.Clamp(px, 0, MaxY);
 
-        /// <summary>Put the icon with the given label into a slot (0-based among the orderable icons); the icon that was there swaps places with it.</summary>
         public void SetSlot(int slot, string label) {
             var labels = OrderedLabels.ToList();
             int from = labels.IndexOf(label);
@@ -185,7 +171,7 @@ namespace CustomIconLocations {
         // ---------------------------------------------------------------- positioning
 
         // Runs every frame because Blish re-lays-out the bar whenever any icon is added/removed
-        // or changes priority; doing it each frame keeps us on top without hooking its internals.
+        // or changes priority.
         private void ApplyLayout() {
             float scale = Scale <= 0f ? 1f : Scale;
             int   cursor = (int)Math.Round(X / scale);
